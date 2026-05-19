@@ -1,0 +1,1104 @@
+{
+  "paragraphs": [
+    {
+      "text": "%pyspark\nls /data",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:55:06.549",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "\u0027Analisi Moviedata_2HE7VH4XB.zpln\u0027   ratings.csv\r\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710240886936_775082478",
+      "id": "paragraph_1710240886936_775082478",
+      "dateCreated": "2024-03-12 10:54:46.946",
+      "dateStarted": "2024-03-12 15:55:06.622",
+      "dateFinished": "2024-03-12 15:55:47.394",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql.types import *\n\n# Inizializza la sessione Spark\nspark \u003d SparkSession.builder \\\n    .appName(\"NomeApplicazione\") \\\n    .getOrCreate()\n\n# Definisci lo schema per il DataFrame\ndata_schema \u003d [\n    StructField(\"userID\", StringType(), True),\n    StructField(\"movieID\", StringType(), True),\n    StructField(\"rating\", FloatType(), True),\n    StructField(\"timestamp\", IntegerType(), True)\n]\nschema \u003d StructType(fields\u003ddata_schema)\n\n# Leggi il file CSV utilizzando lo schema specificato\ndf \u003d spark.read.schema(schema).options(header\u003dTrue, inferSchema\u003dFalse).csv(\"/data/ratings.csv\")\n\n# Visualizza lo schema del DataFrame\ndf.printSchema()\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:55:47.463",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "root\n |-- userID: string (nullable \u003d true)\n |-- movieID: string (nullable \u003d true)\n |-- rating: float (nullable \u003d true)\n |-- timestamp: integer (nullable \u003d true)\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710241725359_1112522247",
+      "id": "paragraph_1710241725359_1112522247",
+      "dateCreated": "2024-03-12 11:08:45.386",
+      "dateStarted": "2024-03-12 15:55:47.472",
+      "dateFinished": "2024-03-12 15:55:50.323",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\ndf.show(5)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:55:50.398",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+------+-------+------+---------+\n|userID|movieID|rating|timestamp|\n+------+-------+------+---------+\n|     1|      1|   4.0|964982703|\n|     1|      3|   4.0|964981247|\n|     1|      6|   4.0|964982224|\n|     1|     47|   5.0|964983815|\n|     1|     50|   5.0|964982931|\n+------+-------+------+---------+\nonly showing top 5 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d0"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710241876050_339177084",
+      "id": "paragraph_1710241876050_339177084",
+      "dateCreated": "2024-03-12 11:11:16.057",
+      "dateStarted": "2024-03-12 15:55:50.408",
+      "dateFinished": "2024-03-12 15:55:57.468",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#trasfromare il timestamp in date..\n\nfrom pyspark.sql.functions import from_unixtime , to_date\ndf \u003d df.withColumn(\"datetime\", to_date(from_unixtime(df[\"timestamp\"])))",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:55:57.491",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": []
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710241937993_1651230114",
+      "id": "paragraph_1710241937993_1651230114",
+      "dateCreated": "2024-03-12 11:12:17.995",
+      "dateStarted": "2024-03-12 15:55:57.516",
+      "dateFinished": "2024-03-12 15:55:57.872",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#aggiungere anche l ora allo timestamp\nfrom pyspark.sql.functions import from_unixtime , to_utc_timestamp\ndf \u003d df.withColumn(\"timestamp\", to_utc_timestamp(from_unixtime(df[\"timestamp\"]),\"Europe/Rome\"))\ndf.show(5)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:55:57.905",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+------+-------+------+-------------------+----------+\n|userID|movieID|rating|          timestamp|  datetime|\n+------+-------+------+-------------------+----------+\n|     1|      1|   4.0|2000-07-30 16:45:03|2000-07-30|\n|     1|      3|   4.0|2000-07-30 16:20:47|2000-07-30|\n|     1|      6|   4.0|2000-07-30 16:37:04|2000-07-30|\n|     1|     47|   5.0|2000-07-30 17:03:35|2000-07-30|\n|     1|     50|   5.0|2000-07-30 16:48:51|2000-07-30|\n+------+-------+------+-------------------+----------+\nonly showing top 5 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d1"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710242580698_171847432",
+      "id": "paragraph_1710242580698_171847432",
+      "dateCreated": "2024-03-12 11:23:00.722",
+      "dateStarted": "2024-03-12 15:55:57.914",
+      "dateFinished": "2024-03-12 15:56:01.715",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\ntotal_review \u003d df.count()\nprint(total_review)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:56:01.781",
+      "progress": 50,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "100836\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d2"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710242797690_1982692369",
+      "id": "paragraph_1710242797690_1982692369",
+      "dateCreated": "2024-03-12 11:26:37.713",
+      "dateStarted": "2024-03-12 15:56:01.792",
+      "dateFinished": "2024-03-12 15:56:03.062",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#numero di recensioni medie di un utente\n\nfrom pyspark.sql.functions import col, countDistinct\ntotal_unique_reviewers \u003d df.agg(countDistinct(\"userID\").alias(\"count_reviewers\"))\ntotal_unique_reviewers.show()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:56:03.105",
+      "progress": 94,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+---------------+\n|count_reviewers|\n+---------------+\n|            610|\n+---------------+\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d3"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710243075224_785373425",
+      "id": "paragraph_1710243075224_785373425",
+      "dateCreated": "2024-03-12 11:31:15.237",
+      "dateStarted": "2024-03-12 15:56:03.115",
+      "dateFinished": "2024-03-12 15:56:10.475",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\nmean_reviews \u003d total_review/total_unique_reviewers.head()[\"count_reviewers\"]\nprint(mean_reviews)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:56:10.481",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "165.30491803278687\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d4"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710243309543_531347112",
+      "id": "paragraph_1710243309543_531347112",
+      "dateCreated": "2024-03-12 11:35:09.550",
+      "dateStarted": "2024-03-12 15:56:10.554",
+      "dateFinished": "2024-03-12 15:56:13.633",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#trovare utente che ha scritto piu recensioni, quante sono e il voto medio.\n\ndf.groupBy(\"userId\").count().orderBy(\"count\", ascending\u003dFalse).show(5)\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:56:13.729",
+      "progress": 96,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "editorMode": "ace/mode/python"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+------+-----+\n|userId|count|\n+------+-----+\n|   414| 2698|\n|   599| 2478|\n|   474| 2108|\n|   448| 1864|\n|   274| 1346|\n+------+-----+\nonly showing top 5 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d5"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710248163664_1614363298",
+      "id": "paragraph_1710248163664_1614363298",
+      "dateCreated": "2024-03-12 12:56:03.675",
+      "dateStarted": "2024-03-12 15:56:13.754",
+      "dateFinished": "2024-03-12 15:56:18.499",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#trova la media dei commenti del id 414\n\ndf.filter(\"userID \u003d\u003d \u0027414\u0027\").agg({\"rating\": \"mean\"}).show()\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:56:18.596",
+      "progress": 50,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "editorMode": "ace/mode/python"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-----------------+\n|      avg(rating)|\n+-----------------+\n|3.391957005189029|\n+-----------------+\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d6"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710248883278_268263523",
+      "id": "paragraph_1710248883278_268263523",
+      "dateCreated": "2024-03-12 13:08:03.351",
+      "dateStarted": "2024-03-12 15:56:18.603",
+      "dateFinished": "2024-03-12 15:56:20.278",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# i 10 film chw hanno ricevuto piu recensioni \n\ndfMovies \u003d df.groupBy(\"movieID\")\ndfMovies.count().orderBy(\"count\", ascending\u003d False).show(10)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 15:59:54.545",
+      "progress": 75,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-------+-----+\n|movieID|count|\n+-------+-----+\n|    356|  329|\n|    318|  317|\n|    296|  307|\n|    593|  279|\n|   2571|  278|\n|    260|  251|\n|    480|  238|\n|    110|  237|\n|    589|  224|\n|    527|  220|\n+-------+-----+\nonly showing top 10 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d9"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710257306807_2059988581",
+      "id": "paragraph_1710257306807_2059988581",
+      "dateCreated": "2024-03-12 15:28:26.833",
+      "dateStarted": "2024-03-12 15:59:54.554",
+      "dateFinished": "2024-03-12 15:59:57.449",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# i 10 film con le recensioni piu positive \n\nfrom pyspark.sql.functions import avg, count\n\ndfMoviesAvg \u003d dfMovies.agg(avg(\"rating\").alias(\"avg_rating\"),count(\"movieID\").alias(\"count_rating\"))\ndfMoviesAvg.show(10)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:04:28.528",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "editorMode": "ace/mode/scala"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-------+------------------+------------+\n|movieID|        avg_rating|count_rating|\n+-------+------------------+------------+\n|    296| 4.197068403908795|         307|\n|   1090| 3.984126984126984|          63|\n| 115713|3.9107142857142856|          28|\n|   3210|3.4761904761904763|          42|\n|  88140|          3.546875|          32|\n|    829|2.6666666666666665|           9|\n|   2088|               2.5|          18|\n|   2294|3.2444444444444445|          45|\n|   4821|               3.1|           5|\n|  48738|             3.975|          20|\n+-------+------------------+------------+\nonly showing top 10 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d10"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710257839446_236409348",
+      "id": "paragraph_1710257839446_236409348",
+      "dateCreated": "2024-03-12 15:37:19.465",
+      "dateStarted": "2024-03-12 16:04:28.540",
+      "dateFinished": "2024-03-12 16:04:29.873",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#filtro per i film che hanno ricevuto almeno 100 recensioni \n\ndfMoviesRated \u003d dfMoviesAvg.filter(\"count_rating \u003e\u003d100\")\ndfMoviesRated.show(20)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:12:11.370",
+      "progress": 38,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-------+------------------+------------+\n|movieID|        avg_rating|count_rating|\n+-------+------------------+------------+\n|    296| 4.197068403908795|         307|\n|  58559| 4.238255033557047|         149|\n|   1265| 3.944055944055944|         143|\n|   2628| 3.107142857142857|         140|\n|   3996|3.8363636363636364|         110|\n|   2762| 3.893854748603352|         179|\n|   2115| 3.638888888888889|         108|\n|   3578|3.9382352941176473|         170|\n|   2683|3.1983471074380163|         121|\n|    595|3.7705479452054793|         146|\n|    586|2.9956896551724137|         116|\n|    434|3.0346534653465347|         101|\n|    356| 4.164133738601824|         329|\n|    541| 4.100806451612903|         124|\n|  79132| 4.066433566433567|         143|\n|   1136| 4.161764705882353|         136|\n|     34|        3.65234375|         128|\n|    924|3.8944954128440368|         109|\n|   1097|3.7663934426229506|         122|\n|   2329| 4.217054263565892|         129|\n+-------+------------------+------------+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d15"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d16"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d17"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d18"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710259457436_1478890155",
+      "id": "paragraph_1710259457436_1478890155",
+      "dateCreated": "2024-03-12 16:04:17.466",
+      "dateStarted": "2024-03-12 16:12:11.382",
+      "dateFinished": "2024-03-12 16:12:12.531",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# ordiniamo sulla base della valutazione media\n\ndfMoviesRated \u003d dfMoviesRated.orderBy(\"avg_rating\",ascending\u003dFalse)\ndfMoviesRated.show(20)\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:13:57.449",
+      "progress": 78,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-------+------------------+------------+\n|movieID|        avg_rating|count_rating|\n+-------+------------------+------------+\n|    318| 4.429022082018927|         317|\n|    858|         4.2890625|         192|\n|   2959| 4.272935779816514|         218|\n|   1221|  4.25968992248062|         129|\n|  48516| 4.252336448598131|         107|\n|   1213|              4.25|         126|\n|    912|              4.24|         100|\n|  58559| 4.238255033557047|         149|\n|     50| 4.237745098039215|         204|\n|   1197| 4.232394366197183|         142|\n|    260| 4.231075697211155|         251|\n|    527|             4.225|         220|\n|   1208| 4.219626168224299|         107|\n|   2329| 4.217054263565892|         129|\n|   1196|4.2156398104265405|         211|\n|   1198|            4.2075|         200|\n|   1193| 4.203007518796992|         133|\n|   1089| 4.202290076335878|         131|\n|    296| 4.197068403908795|         307|\n|   2571| 4.192446043165468|         278|\n+-------+------------------+------------+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d19"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710259607305_1459634340",
+      "id": "paragraph_1710259607305_1459634340",
+      "dateCreated": "2024-03-12 16:06:47.305",
+      "dateStarted": "2024-03-12 16:13:57.458",
+      "dateFinished": "2024-03-12 16:14:00.883",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# i 10 film con le recensioni piu negative\n\ndfMoviesRated \u003d dfMoviesRated.orderBy(\"avg_rating\",ascending\u003dTrue)\ndfMoviesRated.show(20)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:16:23.095",
+      "progress": 72,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-------+------------------+------------+\n|movieID|        avg_rating|count_rating|\n+-------+------------------+------------+\n|    208|2.9130434782608696|         115|\n|    153|2.9160583941605838|         137|\n|    586|2.9956896551724137|         116|\n|    434|3.0346534653465347|         101|\n|    185|3.0401785714285716|         112|\n|    344| 3.040372670807453|         161|\n|    231|3.0601503759398496|         133|\n|   2628| 3.107142857142857|         140|\n|    367|3.1847133757961785|         157|\n|   2683|3.1983471074380163|         121|\n|     39| 3.293269230769231|         104|\n|    736| 3.321138211382114|         123|\n|    316|             3.375|         140|\n|   2706| 3.378640776699029|         103|\n|    500| 3.388888888888889|         144|\n|    329|3.3935185185185186|         108|\n|   1721| 3.414285714285714|         140|\n|    292|3.4257425742574257|         101|\n|    592|3.4285714285714284|         189|\n|      2|3.4318181818181817|         110|\n+-------+------------------+------------+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d20"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710259886506_941812870",
+      "id": "paragraph_1710259886506_941812870",
+      "dateCreated": "2024-03-12 16:11:26.506",
+      "dateStarted": "2024-03-12 16:16:23.102",
+      "dateFinished": "2024-03-12 16:16:26.037",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# le 10 recensioni piu recenti \ndf.orderBy(\"timestamp\", ascendig\u003dFalse).show(20)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:19:11.827",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+------+-------+------+-------------------+----------+\n|userID|movieID|rating|          timestamp|  datetime|\n+------+-------+------+-------------------+----------+\n|   429|     22|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    161|   5.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    165|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    150|   5.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    222|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    225|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    227|   3.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    343|   3.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    218|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    351|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    420|   2.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    421|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    432|   3.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    434|   4.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    468|   3.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    588|   5.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    590|   5.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    592|   5.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    595|   5.0|1996-03-29 17:36:55|1996-03-29|\n|   429|    349|   3.0|1996-03-29 17:36:55|1996-03-29|\n+------+-------+------+-------------------+----------+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d21"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710260183102_1219835571",
+      "id": "paragraph_1710260183102_1219835571",
+      "dateCreated": "2024-03-12 16:16:23.107",
+      "dateStarted": "2024-03-12 16:19:11.845",
+      "dateFinished": "2024-03-12 16:19:13.344",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#il film piu visto per anno\n\nfrom pyspark.sql.functions import year\n\ndfWithYear \u003d df.withColumn(\"year\", year(df[\"datetime\"])).drop(\"datetime\")\ndfWithYear.show(20)\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:38:08.077",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+------+-------+------+-------------------+----+\n|userID|movieID|rating|          timestamp|year|\n+------+-------+------+-------------------+----+\n|     1|      1|   4.0|2000-07-30 16:45:03|2000|\n|     1|      3|   4.0|2000-07-30 16:20:47|2000|\n|     1|      6|   4.0|2000-07-30 16:37:04|2000|\n|     1|     47|   5.0|2000-07-30 17:03:35|2000|\n|     1|     50|   5.0|2000-07-30 16:48:51|2000|\n|     1|     70|   3.0|2000-07-30 16:40:00|2000|\n|     1|    101|   5.0|2000-07-30 16:14:28|2000|\n|     1|    110|   4.0|2000-07-30 16:36:16|2000|\n|     1|    151|   5.0|2000-07-30 17:07:21|2000|\n|     1|    157|   5.0|2000-07-30 17:08:20|2000|\n|     1|    163|   5.0|2000-07-30 17:00:50|2000|\n|     1|    216|   5.0|2000-07-30 16:20:08|2000|\n|     1|    223|   3.0|2000-07-30 16:16:25|2000|\n|     1|    231|   5.0|2000-07-30 16:19:39|2000|\n|     1|    235|   4.0|2000-07-30 16:15:08|2000|\n|     1|    260|   5.0|2000-07-30 16:28:00|2000|\n|     1|    296|   3.0|2000-07-30 16:49:27|2000|\n|     1|    316|   3.0|2000-07-30 16:38:30|2000|\n|     1|    333|   5.0|2000-07-30 16:19:39|2000|\n|     1|    349|   4.0|2000-07-30 16:42:43|2000|\n+------+-------+------+-------------------+----+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d24"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710260351841_1050183559",
+      "id": "paragraph_1710260351841_1050183559",
+      "dateCreated": "2024-03-12 16:19:11.841",
+      "dateStarted": "2024-03-12 16:38:08.094",
+      "dateFinished": "2024-03-12 16:38:08.703",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# raggruppare il dataframe per anno e per id dei film \n\nfrom pyspark.sql.functions import avg, count\n\ndfMovieYear \u003d dfWithYear.groupBy(\"year\", \"movieID\").agg(count(\"rating\").alias(\"count_rating\"))\ndfMovieYear.show(20)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:42:36.204",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+----+-------+------------+\n|year|movieID|count_rating|\n+----+-------+------------+\n|2011|   1587|           1|\n|2000|   1094|          14|\n|1996|    348|           9|\n|2005|   1917|          10|\n|2005|   3793|          11|\n|2016|   5066|           2|\n|2016|  71579|           1|\n|2001|   3578|           8|\n|2016|      6|           4|\n|2016|    858|          11|\n|2016|  59784|          11|\n|2000|   3370|           2|\n|2003|   3996|           7|\n|2003|   5388|           7|\n|2014|   2991|           1|\n|2010|   3949|           3|\n|2005|   1233|           4|\n|2005|   1809|           1|\n|2000|   1960|           7|\n|2009|    555|           3|\n+----+-------+------------+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d25"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710260916358_878602968",
+      "id": "paragraph_1710260916358_878602968",
+      "dateCreated": "2024-03-12 16:28:36.358",
+      "dateStarted": "2024-03-12 16:42:36.221",
+      "dateFinished": "2024-03-12 16:42:38.750",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#raggruppare film e scoprire il piu recensioto .. utilizzando window\n\nfrom pyspark.sql import Window\nfrom pyspark.sql.functions import max, col\n\nwindow \u003d Window.partitionBy(\"year\") #creare una partizione dell anno\ndfMostRatedYear \u003d dfMovieYear.withColumn(\"max\", max(\"count_rating\").over(window))\ndfMostRatedYear \u003d dfMostRatedYear.filter(col(\"count_rating\") \u003d\u003d col(\"max\")).drop(\"max\")\ndfMostRatedYear.show()\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 16:56:48.042",
+      "progress": 19,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+----+-------+------------+\n|year|movieID|count_rating|\n+----+-------+------------+\n|2003|   5952|          18|\n|2007|  48516|          19|\n|2018|   2571|          19|\n|2015|   2571|          35|\n|2006|   5952|          18|\n|2013|    858|          10|\n|1997|    780|          27|\n|2014|   2571|           8|\n|2004|   7153|          12|\n|1996|    592|          83|\n|1998|   1407|           6|\n|1998|   1608|           6|\n|1998|   1721|           6|\n|2012|  58559|          17|\n|2012|    356|          17|\n|2009|  68358|          13|\n|2016|   2571|          24|\n|2001|   3996|          14|\n|2005|   2762|          15|\n|2000|    260|          31|\n+----+-------+------------+\nonly showing top 20 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d31"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d32"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d33"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d34"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d35"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710261643922_1661586306",
+      "id": "paragraph_1710261643922_1661586306",
+      "dateCreated": "2024-03-12 16:40:43.922",
+      "dateStarted": "2024-03-12 16:56:48.053",
+      "dateFinished": "2024-03-12 16:56:55.913",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#calcola il numero di persone che hanno visto il film , possiamo moltiplicare per 100 il numero delle recensioni\ndfMostViewedYear \u003d dfMostRatedYear.withColumn(\"total_viewers\",dfMostRatedYear[\"count_rating\"]*100).drop(\"count_rating\")\ndfMostViewedYear.show(27)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 17:00:25.562",
+      "progress": 7,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+----+-------+-------------+\n|year|movieID|total_viewers|\n+----+-------+-------------+\n|2003|   5952|         1800|\n|2007|  48516|         1900|\n|2018|   2571|         1900|\n|2015|   2571|         3500|\n|2006|   5952|         1800|\n|2013|    858|         1000|\n|1997|    780|         2700|\n|2014|   2571|          800|\n|2004|   7153|         1200|\n|1996|    592|         8300|\n|1998|   1407|          600|\n|1998|   1608|          600|\n|1998|   1721|          600|\n|2012|  58559|         1700|\n|2012|    356|         1700|\n|2009|  68358|         1300|\n|2016|   2571|         2400|\n|2001|   3996|         1400|\n|2005|   2762|         1500|\n|2000|    260|         3100|\n|2010|  72998|         1700|\n|2011|  79132|         1300|\n|2008|  56367|         1700|\n|2017|    318|         3100|\n|1999|   2028|         1500|\n|2002|   5349|         1300|\n|2002|   4993|         1300|\n+----+-------+-------------+\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d36"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d37"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d38"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d39"
+            },
+            {
+              "jobUrl": "http://c6ab12f8e566:4040/jobs/job?id\u003d40"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710262281724_498153979",
+      "id": "paragraph_1710262281724_498153979",
+      "dateCreated": "2024-03-12 16:51:21.724",
+      "dateStarted": "2024-03-12 17:00:25.582",
+      "dateFinished": "2024-03-12 17:00:31.382",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-12 17:03:46.641",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710263026640_543060503",
+      "id": "paragraph_1710263026640_543060503",
+      "dateCreated": "2024-03-12 17:03:46.641",
+      "status": "READY"
+    }
+  ],
+  "name": "Esercitazione",
+  "id": "2JSXK9YC8",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.10.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {
+    "isRunning": false
+  }
+}

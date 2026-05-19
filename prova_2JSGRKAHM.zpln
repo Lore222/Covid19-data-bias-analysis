@@ -1,0 +1,1260 @@
+{
+  "paragraphs": [
+    {
+      "text": "%pyspark\nfrom pyspark import SparkContext\nsc \u003d SparkContext.getOrCreate()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:53:55.504",
+      "progress": 0,
+      "config": {
+        "tableHide": false,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": []
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710109355906_711977394",
+      "id": "paragraph_1710109355906_711977394",
+      "dateCreated": "2024-03-10 22:22:35.906",
+      "dateStarted": "2024-03-10 22:24:16.241",
+      "dateFinished": "2024-03-10 22:24:50.236",
+      "status": "FINISHED"
+    },
+    {
+      "text": "#inizializzazione spark,bisogna creare un oggetto SparkContex\n#dove indichera come accedere al cluster creato con docker-com",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:28:12.140",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710109534561_351408548",
+      "id": "paragraph_1710109534561_351408548",
+      "dateCreated": "2024-03-10 22:25:34.568",
+      "status": "READY"
+    },
+    {
+      "text": "%pyspark\ndata \u003d[0,1,2,3,4,5,6,7,8,9]\ndataDist \u003d sc.parallelize(data)\ntype(dataDist)  # creazione di un rdd",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:33:29.509",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "pyspark.rdd.RDD"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710109456231_1660348900",
+      "id": "paragraph_1710109456231_1660348900",
+      "dateCreated": "2024-03-10 22:24:16.237",
+      "dateStarted": "2024-03-10 22:33:29.583",
+      "dateFinished": "2024-03-10 22:33:29.888",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# Creazione di un RDD da una lista\ndata \u003d [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\ndataDist \u003d sc.parallelize(data)\n\n# Azioni principali su RDD\ndataList \u003d dataDist.collect()\nprint(type(dataList))\nprint(dataList)\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:43:38.072",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "\u003cclass \u0027list\u0027\u003e\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d2"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710109692246_1698013260",
+      "id": "paragraph_1710109692246_1698013260",
+      "dateCreated": "2024-03-10 22:28:12.252",
+      "dateStarted": "2024-03-10 22:43:38.088",
+      "dateFinished": "2024-03-10 22:43:39.202",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#ottenere soltanto n elementi.\n\ndataList \u003d dataDist.take(3)\nprint(type(dataList))\nprint(dataList)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:46:16.239",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "\u003cclass \u0027list\u0027\u003e\n[0, 1, 2]\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d3"
+            },
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d4"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710109933728_2035027564",
+      "id": "paragraph_1710109933728_2035027564",
+      "dateCreated": "2024-03-10 22:32:13.735",
+      "dateStarted": "2024-03-10 22:45:51.982",
+      "dateFinished": "2024-03-10 22:45:54.921",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# contare gli elementi di un RDD\n\ndataDist.count()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:47:15.127",
+      "progress": 25,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "10"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d5"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710110751974_1576098977",
+      "id": "paragraph_1710110751974_1576098977",
+      "dateCreated": "2024-03-10 22:45:51.984",
+      "dateStarted": "2024-03-10 22:47:15.163",
+      "dateFinished": "2024-03-10 22:47:17.182",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# contare elementi unici (quante volte si presenta;numero)\n\ndataDist.countByValue()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:49:49.366",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "defaultdict(int, {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1})"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d6"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710110835145_901823335",
+      "id": "paragraph_1710110835145_901823335",
+      "dateCreated": "2024-03-10 22:47:15.163",
+      "dateStarted": "2024-03-10 22:48:33.697",
+      "dateFinished": "2024-03-10 22:48:34.741",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# ottenere numeri maggiori nel RDD\n\ndataDist.top(5)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:50:34.621",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[9, 8, 7, 6, 5]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d7"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710110913687_1717679682",
+      "id": "paragraph_1710110913687_1717679682",
+      "dateCreated": "2024-03-10 22:48:33.697",
+      "dateStarted": "2024-03-10 22:50:34.631",
+      "dateFinished": "2024-03-10 22:50:35.596",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\ndist1 \u003dsc.parallelize([1,2,3,4,5])\n\ndist2 \u003dsc.parallelize([5,6,7,8,9])",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:52:46.356",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": []
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710111034628_1098677303",
+      "id": "paragraph_1710111034628_1098677303",
+      "dateCreated": "2024-03-10 22:50:34.631",
+      "dateStarted": "2024-03-10 22:52:46.417",
+      "dateFinished": "2024-03-10 22:52:46.758",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#unire due RDD\n\ndist3 \u003d dist1.union(dist2)\ndist3.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:53:37.612",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[1, 2, 3, 4, 5, 5, 6, 7, 8, 9]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d8"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710111166395_2111370492",
+      "id": "paragraph_1710111166395_2111370492",
+      "dateCreated": "2024-03-10 22:52:46.404",
+      "dateStarted": "2024-03-10 22:53:37.651",
+      "dateFinished": "2024-03-10 22:53:38.917",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#crea un nuovo RDD contenente gli elementi presenti in comune \n\ndist3\u003d dist1.intersection(dist2)\ndist3.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:57:32.708",
+      "progress": 56,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[5]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d9"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710111217641_646683378",
+      "id": "paragraph_1710111217641_646683378",
+      "dateCreated": "2024-03-10 22:53:37.648",
+      "dateStarted": "2024-03-10 22:55:49.089",
+      "dateFinished": "2024-03-10 22:55:53.259",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#crea un nuovo RDD con gli elementi del primo rdd non predenti nel secondo\n\ndist3\u003d dist1.subtract(dist2)\ndist3.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 22:58:56.483",
+      "progress": 50,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[1, 2, 3, 4]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d10"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710111335171_1816407544",
+      "id": "paragraph_1710111335171_1816407544",
+      "dateCreated": "2024-03-10 22:55:35.189",
+      "dateStarted": "2024-03-10 22:58:56.508",
+      "dateFinished": "2024-03-10 22:58:58.511",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#crea un nuovo RDD composto da tutte le combinazioni di 2 coppie di elementi predi dai due RDD\n\ndist3\u003d dist1.cartesian(dist2)\ndist3.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:06:13.706",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[(1, 5),\n (1, 6),\n (1, 7),\n (1, 8),\n (1, 9),\n (2, 5),\n (2, 6),\n (2, 7),\n (2, 8),\n (2, 9),\n (3, 5),\n (3, 6),\n (3, 7),\n (3, 8),\n (3, 9),\n (4, 5),\n (5, 5),\n (4, 6),\n (5, 6),\n (4, 7),\n (5, 7),\n (4, 8),\n (4, 9),\n (5, 8),\n (5, 9)]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d11"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710111521410_497936825",
+      "id": "paragraph_1710111521410_497936825",
+      "dateCreated": "2024-03-10 22:58:41.438",
+      "dateStarted": "2024-03-10 23:06:13.776",
+      "dateFinished": "2024-03-10 23:06:15.309",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\ndef compute_pow(d):\n    return d*d\n\npowDist \u003d dataDist.map(compute_pow)\npowDist.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:08:49.574",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d12"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710111973755_1675647803",
+      "id": "paragraph_1710111973755_1675647803",
+      "dateCreated": "2024-03-10 23:06:13.778",
+      "dateStarted": "2024-03-10 23:08:49.621",
+      "dateFinished": "2024-03-10 23:08:50.746",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n#lambda function \n\npowDist \u003d dataDist.map(lambda d: d*d)\npowDist.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:10:36.098",
+      "progress": 100,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d13"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710112129607_2010504637",
+      "id": "paragraph_1710112129607_2010504637",
+      "dateCreated": "2024-03-10 23:08:49.614",
+      "dateStarted": "2024-03-10 23:10:36.125",
+      "dateFinished": "2024-03-10 23:10:37.229",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# ritorna gli elementi di un RDD in un unica lista.\n\ns \u003d [\"questo corso spacca !\", \"Ho messo mi piace alla pagina di ProfessionAI\", \"diventerò un grande datascientist\"]\nsDist \u003d sc.parallelize(s) # fa diventare un RDD il sc.parallileze\nlensDist \u003d sDist.map(lambda w: w.split())\nlensDist.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:20:31.561",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[[\u0027questo\u0027, \u0027corso\u0027, \u0027spacca\u0027, \u0027!\u0027],\n [\u0027Ho\u0027, \u0027messo\u0027, \u0027mi\u0027, \u0027piace\u0027, \u0027alla\u0027, \u0027pagina\u0027, \u0027di\u0027, \u0027ProfessionAI\u0027],\n [\u0027diventerò\u0027, \u0027un\u0027, \u0027grande\u0027, \u0027datascientist\u0027]]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d15"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710112236120_613970340",
+      "id": "paragraph_1710112236120_613970340",
+      "dateCreated": "2024-03-10 23:10:36.124",
+      "dateStarted": "2024-03-10 23:20:31.584",
+      "dateFinished": "2024-03-10 23:20:32.557",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# Raggruppa in unico RDD tutte le parole\n\nsDist \u003d sc.parallelize(s) # fa diventare un RDD il sc.parallileze\nwordsDist \u003d sDist.flatMap(lambda w: w.split())\nwordsDist.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:23:06.113",
+      "progress": 25,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[\u0027questo\u0027,\n \u0027corso\u0027,\n \u0027spacca\u0027,\n \u0027!\u0027,\n \u0027Ho\u0027,\n \u0027messo\u0027,\n \u0027mi\u0027,\n \u0027piace\u0027,\n \u0027alla\u0027,\n \u0027pagina\u0027,\n \u0027di\u0027,\n \u0027ProfessionAI\u0027,\n \u0027diventerò\u0027,\n \u0027un\u0027,\n \u0027grande\u0027,\n \u0027datascientist\u0027]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d16"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710112666812_1082074386",
+      "id": "paragraph_1710112666812_1082074386",
+      "dateCreated": "2024-03-10 23:17:46.822",
+      "dateStarted": "2024-03-10 23:22:40.825",
+      "dateFinished": "2024-03-10 23:22:42.082",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n\ndef add(a,b):\n    return a+b\n    \ndataSum \u003d dataDist.reduce(add)\nprint(dataSum)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:26:39.360",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "45\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d17"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710112960819_798593473",
+      "id": "paragraph_1710112960819_798593473",
+      "dateCreated": "2024-03-10 23:22:40.833",
+      "dateStarted": "2024-03-10 23:26:39.401",
+      "dateFinished": "2024-03-10 23:26:40.824",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n\ndataSum \u003d dataDist.reduce(lambda a,b : a+b)\nprint(dataSum)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:27:47.602",
+      "progress": 25,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "45\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d18"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710113090148_114691428",
+      "id": "paragraph_1710113090148_114691428",
+      "dateCreated": "2024-03-10 23:24:50.152",
+      "dateStarted": "2024-03-10 23:27:47.636",
+      "dateFinished": "2024-03-10 23:27:48.875",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\nfrom operator import add\n\ndataSum \u003d dataDist.reduce(add)\nprint(dataSum)",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:30:06.552",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "45\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d19"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710113267626_2049820290",
+      "id": "paragraph_1710113267626_2049820290",
+      "dateCreated": "2024-03-10 23:27:47.632",
+      "dateStarted": "2024-03-10 23:30:06.572",
+      "dateFinished": "2024-03-10 23:30:07.562",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# possibile filtrare gli elementi di un RDD in base a una funzione definita da noi\n\nwords \u003d [\"Artificial Intelligence\", \"Machine learning\", \"Reinforcement Lerning\"\n        \"deep learning\", \"Computer vision\", \"Natural Language processing\",\n        \"augmented reality\", \"Blockchain\",\"cyber security\"]\n        \n        \nwordsDist \u003d sc.parallelize(words)\nfilterDist \u003d wordsDist.filter(lambda w: len(w)\u003e15)\nfilterDist.collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:36:22.987",
+      "progress": 25,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[\u0027Artificial Intelligence\u0027,\n \u0027Machine learning\u0027,\n \u0027Reinforcement Lerningdeep learning\u0027,\n \u0027Natural Language processing\u0027,\n \u0027augmented reality\u0027]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d20"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710113352410_1880665473",
+      "id": "paragraph_1710113352410_1880665473",
+      "dateCreated": "2024-03-10 23:29:12.414",
+      "dateStarted": "2024-03-10 23:36:23.035",
+      "dateFinished": "2024-03-10 23:36:24.204",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n\nfilterDist \u003d wordsDist.filter(lambda w: (w[0].lower() in \"aeiou\"))\nfilterDist.collect()\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:38:31.482",
+      "progress": 25,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[\u0027Artificial Intelligence\u0027, \u0027augmented reality\u0027]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d21"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710113783023_1516170491",
+      "id": "paragraph_1710113783023_1516170491",
+      "dateCreated": "2024-03-10 23:36:23.034",
+      "dateStarted": "2024-03-10 23:38:31.531",
+      "dateFinished": "2024-03-10 23:38:32.797",
+      "status": "FINISHED"
+    },
+    {
+      "text": " %pyspark\n# stampa solo i nomi unici \n\nnamesDist  \u003d sc.parallelize([\"Giuseppe\", \"Francesco\",\"Antonio\",\"Antonio\", \"Giuseppe\"])\n\nuniqueDist \u003d namesDist.distinct()\nuniqueDist.collect()\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:41:30.757",
+      "progress": 62,
+      "config": {
+        "editorSetting": {
+          "language": "scala",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/scala",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[\u0027Giuseppe\u0027, \u0027Antonio\u0027, \u0027Francesco\u0027]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d22"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710113911522_1071757493",
+      "id": "paragraph_1710113911522_1071757493",
+      "dateCreated": "2024-03-10 23:38:31.536",
+      "dateStarted": "2024-03-10 23:41:30.769",
+      "dateFinished": "2024-03-10 23:41:32.548",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n# permette di selezionare casualemte dal RDD elementi, bisogna specificare due parametri. withReplacemente messo a True seleziona piu di una volta gli elementi , fraction è la probabilita che un elemento ha di essere selezionato, una probabilita di 0 ritornera un RDD vuoto. una probabilita del 0.5 indica una prpbabnilita del 50%, una probabilita di 1 ritornera l RDD originale.\n\nwordsDist.sample(withReplacement\u003dFalse, fraction\u003d0.5).collect()",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:48:32.148",
+      "progress": 0,
+      "config": {
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        },
+        "colWidth": 12.0,
+        "editorMode": "ace/mode/python",
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "[\u0027Artificial Intelligence\u0027,\n \u0027Machine learning\u0027,\n \u0027Computer vision\u0027,\n \u0027Natural Language processing\u0027,\n \u0027Blockchain\u0027]"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://cac100529243:4040/jobs/job?id\u003d25"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710114071688_591752597",
+      "id": "paragraph_1710114071688_591752597",
+      "dateCreated": "2024-03-10 23:41:11.691",
+      "dateStarted": "2024-03-10 23:48:32.174",
+      "dateFinished": "2024-03-10 23:48:33.162",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%pyspark\n",
+      "user": "anonymous",
+      "dateUpdated": "2024-03-10 23:46:31.715",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1710114391706_2024672341",
+      "id": "paragraph_1710114391706_2024672341",
+      "dateCreated": "2024-03-10 23:46:31.715",
+      "status": "READY"
+    }
+  ],
+  "name": "prova",
+  "id": "2JSGRKAHM",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.10.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}
